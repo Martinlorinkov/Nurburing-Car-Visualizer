@@ -1,0 +1,120 @@
+# Nürburgring Lap Time Analysis
+
+A comprehensive Python data analysis project that scrapes, cleans, and visualizes Nürburgring Nordschleife lap times from Wikipedia. Includes interactive visualizations and statistical analysis of factors affecting track performance.
+
+## Project Overview
+
+This project analyzes production car lap times on the Nürburgring Nordschleife—one of the world's most challenging race tracks. It extracts data from Wikipedia, performs feature engineering, and generates interactive visualizations to explore relationships between vehicle specs and track performance.
+
+## Features
+
+### Data Processing
+- **Web Scraping**: Automated extraction of lap time data from Wikipedia
+- **Data Cleaning**: Robust parsing of lap times, horsepower, weight, and drivetrain information from unstructured notes
+- **Feature Engineering**: 
+  - Lap time conversion (MM:SS.ms → seconds)
+  - Horsepower extraction (hp/bhp/ps/kw standardization)
+  - Weight extraction and conversion (kg/lbs)
+  - Drivetrain classification (AWD/RWD/FWD)
+  - Power-to-weight ratio calculation
+  - Manufacturer identification
+
+### Interactive Visualizations (9 comprehensive charts)
+1. **Evolution of Lap Times** - Trends over model years with LOWESS regression
+2. **Top 20 Fastest Cars** - Horizontal bar chart of fastest production vehicles
+3. **Horsepower vs Lap Time** - Scatter plot colored by drivetrain with OLS trend
+4. **Drivetrain Comparison** - Box plot distribution by drivetrain type
+5. **Weight vs Lap Time** - Bubble chart with bubble size representing horsepower
+6. **Power-to-Weight Ratio** - Correlation analysis with OLS regression
+7. **Manufacturer Performance** - Average lap time by manufacturer (min. 3 vehicles)
+8. **Correlation Matrix** - Heatmap showing relationships between key variables
+9. **Comprehensive Dashboard** - 2x2 subplot combining key metrics
+
+All visualizations are interactive (zoom, pan, hover tooltips) using Plotly.
+
+### Output
+- Cleaned dataset exported as CSV (`output/nurburgring_cleaned.csv`)
+- Data summary statistics printed to console
+
+## Project Structure
+
+```
+nurburingData/
+├── readme                    # This file
+└── programs/
+    ├── main.py              # Main analysis and visualization script
+    └── scraper.py           # (Empty - data sourced directly from Wikipedia)
+```
+
+## Dependencies
+
+```
+pandas
+requests
+beautifulsoup4
+plotly
+numpy
+```
+
+## Usage
+
+### Installation
+```bash
+pip install pandas requests beautifulsoup4 plotly numpy
+```
+
+### Running the Analysis
+```bash
+cd programs
+python main.py
+```
+
+The script will:
+1. Fetch data from Wikipedia
+2. Clean and process the data
+3. Display 9 interactive visualization windows
+4. Export cleaned data to `output/nurburgring_cleaned.csv`
+5. Print summary statistics
+
+**Note**: Close each visualization window to proceed to the next one, or keep them all open for comparison.
+
+## Data Source
+
+Data is sourced from: [Wikipedia - List of Nürburgring Nordschleife lap times](https://en.wikipedia.org/wiki/List_of_N%C3%BCrburgring_Nordschleife_lap_times)
+
+The analysis uses publicly available lap time records and vehicle specifications.
+
+## Key Insights
+
+The analysis explores:
+- How vehicle horsepower correlates with lap times
+- Impact of weight on track performance
+- Differences between drivetrain types (AWD vs RWD vs FWD)
+- Evolution of performance over model years
+- Power-to-weight ratio effectiveness as a performance predictor
+- Manufacturer performance comparisons
+
+## Technical Details
+
+- **Language**: Python 3
+- **Visualization**: Plotly (interactive HTML-based charts)
+- **Data Processing**: Pandas & NumPy
+- **Parsing**: Regular expressions for structured data extraction
+- **Trends**: LOWESS and OLS regression for trend analysis
+
+## Notes
+
+- The script automatically creates an `output/` directory for results
+- Horsepower is standardized to hp (kW values are converted)
+- Weight data is standardized to kg (lbs values are converted)
+- Rows with missing lap times are excluded from analysis
+- Duplicate vehicles are removed (keeping the first entry)
+- Missing data for HP, weight, and drivetrain is handled gracefully
+
+## Future Enhancements
+
+- Add track condition analysis (wet vs dry)
+- Include more detailed vehicle specifications (tire type, suspension setup)
+- Perform statistical significance testing
+- Add machine learning models to predict lap times
+- Compare different track sections (T1, T2, Turn 1, etc.)
