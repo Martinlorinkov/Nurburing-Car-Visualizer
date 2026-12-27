@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nürburgring — Top 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#03040d;--s:rgba(255,255,255,.03);--b:rgba(255,255,255,.07);--t:#f0f0f0;--m:rgba(240,240,240,.42);--d:rgba(255,255,255,.06)}
+body{background:var(--bg);color:var(--t);font-family:'Rajdhani',sans-serif;overflow-x:hidden}
+#cv{position:fixed;inset:0;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1;padding:0 32px 100px}
+header{padding:80px 0 56px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;max-width:900px;margin:0 auto}
+.ey{font-size:11px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--m);display:flex;align-items:center;gap:12px}
+.ey::before,.ey::after{content:'';width:40px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25))}
+.ey::after{background:linear-gradient(90deg,rgba(255,255,255,.25),transparent)}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,10vw,120px);line-height:.88;letter-spacing:3px;background:linear-gradient(160deg,#fff 40%,rgba(255,255,255,.3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{font-size:15px;line-height:1.7;color:var(--m);max-width:480px}
+.hl{width:80px;height:1px;margin:4px auto 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent)}
+.sl{max-width:1440px;margin:0 auto 28px;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--m);display:flex;align-items:center;gap:16px}
+.sl::after{content:'';flex:1;height:1px;background:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;max-width:1440px;margin:0 auto}
+.card{position:relative;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:30px 26px 26px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s,background .35s;animation:fu .6s ease both}
+.card::after{content:'';position:absolute;inset:0;border-radius:14px;background:radial-gradient(ellipse at 20% 0%,var(--ac,transparent),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover{transform:translateY(-8px) scale(1.01);border-color:var(--ac);box-shadow:0 24px 64px rgba(0,0,0,.55),0 0 40px var(--gw,transparent);background:rgba(255,255,255,.055)}
+.card:hover::after{opacity:.08}
+.rb{position:absolute;right:14px;top:6px;font-family:'Bebas Neue',sans-serif;font-size:110px;line-height:.88;color:var(--d);user-select:none;transition:color .35s,transform .35s}
+.card:hover .rb{color:var(--rg,rgba(255,255,255,.07));transform:scale(1.05)}
+.ct{position:relative;z-index:1}
+.cl{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--m);margin-bottom:8px}
+.cn{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;line-height:1.05}
+.cm{font-size:12px;color:var(--m);margin-top:4px}
+.bar{height:2px;border-radius:2px;background:var(--ac);width:36px;margin:20px 0;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.card:hover .bar{width:100%}
+.lt{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:3px;line-height:1;color:var(--ac)}
+.ll{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--m);margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;opacity:0;transform:translateY(10px);transition:opacity .3s ease .08s,transform .3s ease .08s}
+.card:hover .stats{opacity:1;transform:translateY(0)}
+.sv{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;line-height:1}
+.sk{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--m);margin-top:2px}
+.desc{font-size:13px;line-height:1.65;color:var(--m);margin-top:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;opacity:0;transform:translateY(8px);transition:opacity .3s ease .13s,transform .3s ease .13s}
+.card:hover .desc{opacity:1;transform:translateY(0)}
+.pill{display:inline-block;margin-top:12px;padding:4px 10px;border:1px solid var(--ac);border-radius:5px;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--ac);opacity:0;transition:opacity .3s ease .18s}
+.card:hover .pill{opacity:1}
+.footer{max-width:1440px;margin:64px auto 0;display:flex;justify-content:center;flex-wrap:wrap}
+.fs{padding:24px 48px;text-align:center;border-right:1px solid var(--b)}
+.fs:last-child{border:none}
+.fv{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:2px;color:rgba(255,255,255,.85)}
+.fk{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--m);margin-top:4px}
+@keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="app">
+  <header>
+    <div class="ey">Nürburgring Nordschleife &mdash; Production Cars</div>
+    <h1>TOP 10<br>LAP TIMES</h1>
+    <p class="sub">20.8 km of asphalt, 154 corners, zero margin for error. Dataset: 456 cars scraped from Wikipedia.</p>
+    <div class="hl"></div>
+  </header>
+  <div class="sl">Ranked by fastest recorded production lap</div>
+  <div class="grid" id="grid"></div>
+  <div class="footer">
+    <div class="fs"><div class="fv">456</div><div class="fk">Cars in Dataset</div></div>
+    <div class="fs"><div class="fv">20.8<small style="font-size:20px">km</small></div><div class="fk">Track Length</div></div>
+    <div class="fs"><div class="fv">154</div><div class="fk">Corners</div></div>
+    <div class="fs"><div class="fv">6:29.090</div><div class="fk">Current Record</div></div>
+    <div class="fs"><div class="fv">1960&ndash;2025</div><div class="fk">Years Covered</div></div>
+  </div>
+</div>
+<script>
+const DATA=[{"rank": 1, "name": "Mercedes-AMG One", "time": "6:29.090", "hp": 565, "weight": 745, "ptw": 758, "drivetrain": "AWD", "engine": "Mid V6", "year": "2024", "color": "#00d4ff", "desc": "The road-legal Formula 1 car. Built around the W05 championship powertrain, the AMG ONE demolished the N\u00fcrburgring production record. Its F1-derived engine spins to 11,000rpm alongside electric motors at all four wheels."}, {"rank": 2, "name": "Porsche 911 GT2 RS Manthey Performance Kit (991.2)", "time": "6:43.300", "hp": 700, "weight": 1470, "ptw": 476, "drivetrain": "RWD", "engine": "Rear Flat-6", "year": "2021", "color": "#ff3c00", "desc": "700 horsepower through the rear wheels alone. Porsche's most extreme 911 is a direct descendant of the racing programme, built as a weapon for drivers who find AWD too forgiving."}, {"rank": 3, "name": "Mercedes-AMG GT Black Series", "time": "6:48.047", "hp": 720, "weight": 1520, "ptw": 474, "drivetrain": "RWD", "engine": "Front V8", "year": "2020", "color": "#aabbcc", "desc": "AMG's most extreme road car before the ONE. Its flat-plane crank V8 screams to 7,200rpm while a massive active rear wing generates 400kg of downforce. GT3 racing DNA in a road-legal package."}, {"rank": 4, "name": "Chevrolet Corvette ZR1X", "time": "6:49.275", "hp": 755, "weight": 1635, "ptw": 462, "drivetrain": "RWD", "engine": "Front V8", "year": "2025", "color": "#ffcc00", "desc": "American muscle applied with genuine engineering precision. A supercharged V8 of extraordinary output, rear-wheel drive, and a chassis that surprised the European establishment with its capability."}, {"rank": 5, "name": "Porsche 911 GT3 RS (992.1)", "time": "6:49.328", "hp": 525, "weight": 1450, "ptw": 362, "drivetrain": "RWD", "engine": "Rear Flat-6", "year": "2022", "color": "#ff3c00", "desc": "Aerodynamics from Le Mans, an engine from the gods. The GT3 RS generates extraordinary downforce for a road-legal car. Its naturally aspirated flat-six proves that chassis dynamics and grip beat raw horsepower."}, {"rank": 6, "name": "Lamborghini Aventador SVJ LP770-4 (2018)", "time": "6:49.42", "hp": 770, "weight": 1525, "ptw": 505, "drivetrain": "AWD", "engine": "Mid V12", "year": "2018", "color": "#ff8800", "desc": "The last naturally aspirated V12 to hold the production car record. ALA 2.0 active aerodynamics redirect airflow in milliseconds. No turbos, no hybrid \u2014 just 770hp of pure combustion fury to 8,500rpm."}, {"rank": 7, "name": "Chevrolet Corvette ZR1", "time": "6:50.763", "hp": 755, "weight": 1635, "ptw": 462, "drivetrain": "RWD", "engine": "Front V8", "year": "2025", "color": "#ffcc00", "desc": "American muscle applied with genuine engineering precision. A supercharged V8 of extraordinary output, rear-wheel drive, and a chassis that surprised the European establishment with its capability."}, {"rank": 8, "name": "Porsche 911 GT2 RS (991.2)", "time": "6:51.45", "hp": 700, "weight": 1470, "ptw": 476, "drivetrain": "RWD", "engine": "Rear Flat-6", "year": "2017", "color": "#ff3c00", "desc": "700 horsepower through the rear wheels alone. Porsche's most extreme 911 is a direct descendant of the racing programme, built as a weapon for drivers who find AWD too forgiving."}, {"rank": 9, "name": "Ford Mustang GTD", "time": "6:52.072", "hp": "\u2014", "weight": 697, "ptw": "\u2014", "drivetrain": "RWD", "engine": "Front V8", "year": "2025", "color": "#003475", "desc": "A serious contender earning its place among the fastest production cars ever recorded at the N\u00fcrburgring Nordschleife."}, {"rank": 10, "name": "Radical SR8 LM", "time": "6:52.70", "hp": 360, "weight": 650, "ptw": 554, "drivetrain": "RWD", "engine": "Mid V8", "year": "2009", "color": "#888888", "desc": "The outlier. Built more like a race car than a road car, the SR8 LM blurs the line between track-day machine and all-out racer. Remarkable power from a remarkably light and minimalist package."}];
+const grid=document.getElementById('grid');
+DATA.forEach((c,i)=>{
+  const[r,g,b]=[1,3,5].map(o=>parseInt(c.color.slice(o,o+2),16));
+  const gw=`rgba(${r},${g},${b},.22)`,rg=`rgba(${r},${g},${b},.12)`;
+  const el=document.createElement('div');
+  el.className='card';
+  el.style.cssText=`--ac:${c.color};--gw:${gw};--rg:${rg};animation-delay:${i*.065}s`;
+  el.innerHTML=`<div class="rb">${String(c.rank).padStart(2,'0')}</div>
+  <div class="ct"><div class="cl">Rank #${c.rank}</div><div class="cn">${c.name}</div><div class="cm">${c.year} &middot; ${c.engine}</div></div>
+  <div><div class="bar"></div><div class="lt">${c.time}</div><div class="ll">Lap Time &mdash; mm:ss.ms</div>
+  <div class="stats">
+    <div><div class="sv">${c.hp}</div><div class="sk">HP</div></div>
+    <div><div class="sv">${c.weight}</div><div class="sk">kg</div></div>
+    <div><div class="sv">${c.ptw}</div><div class="sk">HP/T</div></div>
+  </div>
+  <div class="desc">${c.desc}</div><div class="pill">${c.drivetrain}</div></div>`;
+  grid.appendChild(el);
+});
+// Three.js background
+const cv=document.getElementById('cv');
+const rr=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+rr.setPixelRatio(Math.min(devicePixelRatio,2));rr.setSize(innerWidth,innerHeight);
+const sc=new THREE.Scene(),cm=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,2000);
+cm.position.set(0,10,60);
+const pp=new Float32Array(1200*3);
+for(let i=0;i<1200;i++){pp[i*3]=(Math.random()-.5)*500;pp[i*3+1]=(Math.random()-.5)*400;pp[i*3+2]=(Math.random()-.5)*400;}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+sc.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x3366aa,size:.55,transparent:true,opacity:.45,sizeAttenuation:true})));
+const gh=new THREE.GridHelper(600,60,0x0a0e1a,0x0a0e1a);gh.material.transparent=true;gh.material.opacity=.5;gh.position.y=-40;sc.add(gh);
+function ring(rad,tube,col,rx,ry){const m=new THREE.Mesh(new THREE.TorusGeometry(rad,tube,8,100),new THREE.MeshBasicMaterial({color:col,wireframe:true,transparent:true,opacity:.3}));m.rotation.x=rx;m.rotation.y=ry;sc.add(m);return m;}
+const r1=ring(90,1.2,0x0d2040,Math.PI/2.8,0),r2=ring(140,.7,0x081828,-Math.PI/3.5,Math.PI/5),r3=ring(55,.5,0x0a3060,Math.PI/4,0);
+let t=0;(function a(){requestAnimationFrame(a);t+=.004;
+r1.rotation.z+=.0012;r2.rotation.z-=.0008;r2.rotation.x+=.0003;r3.rotation.y+=.0015;r3.rotation.z+=.001;
+cm.position.x=Math.sin(t*.25)*8;cm.position.y=10+Math.cos(t*.18)*5;cm.lookAt(0,0,0);
+rr.render(sc,cm);})();
+window.addEventListener('resize',()=>{cm.aspect=innerWidth/innerHeight;cm.updateProjectionMatrix();rr.setSize(innerWidth,innerHeight);});
+</script>
+</body>
+</html>

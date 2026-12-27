@@ -1,0 +1,81 @@
+vehicle_clean,hp,weight_kg,drivetrain,engine_layout,engine_config
+Mercedes-AMG One,1063,1695,AWD,Mid,V6
+Porsche 911 GT2 RS (991.2),700,1470,RWD,Rear,Flat-6
+Manthey Porsche 911 GT3 RS,520,1430,RWD,Rear,Flat-6
+Lamborghini Aventador SVJ,770,1525,AWD,Mid,V12
+Porsche 911 GT2 RS MR,700,1470,RWD,Rear,Flat-6
+Mercedes-AMG GT Black Series,720,1520,RWD,Front,V8
+Porsche 918 Spyder,887,1674,AWD,Mid,V8
+Lamborghini Huracán Performante,640,1382,AWD,Mid,V10
+Porsche 911 GT3 RS (992),525,1450,RWD,Rear,Flat-6
+Radical SR8 LM,360,650,RWD,Mid,V8
+Ferrari 488 Pista,710,1280,RWD,Mid,V8
+McLaren P1,903,1490,RWD,Mid,V8
+Lamborghini Huracán Evo,640,1422,AWD,Mid,V10
+Porsche 911 GT3 (992),510,1418,RWD,Rear,Flat-6
+Nissan GT-R Nismo,600,1740,AWD,Front,V6
+McLaren 720S,710,1283,RWD,Mid,V8
+Porsche 911 GT3 (991.2),500,1430,RWD,Rear,Flat-6
+Ferrari 458 Italia,570,1380,RWD,Mid,V8
+Chevrolet Corvette ZR1 (C7),755,1635,RWD,Front,V8
+Porsche 911 Turbo S (992),650,1640,AWD,Rear,Flat-6
+Lamborghini Aventador LP750-4 SV,750,1525,AWD,Mid,V12
+Mercedes-AMG GT R Pro,585,1555,RWD,Front,V8
+Porsche 911 GT3 (997.2),450,1395,RWD,Rear,Flat-6
+Ferrari 812 Superfast,800,1630,RWD,Front,V12
+McLaren 765LT,765,1339,RWD,Mid,V8
+Porsche 911 GT2 (997.2),530,1440,RWD,Rear,Flat-6
+BMW M4 CSL,543,1625,RWD,Front,I6
+Lamborghini Gallardo LP570-4 Superleggera,570,1340,AWD,Mid,V10
+Chevrolet Corvette Z06 (C7),650,1598,RWD,Front,V8
+Porsche 911 Turbo S (991.2),580,1595,AWD,Rear,Flat-6
+Ferrari F8 Tributo,710,1330,RWD,Mid,V8
+McLaren 600LT,600,1247,RWD,Mid,V8
+Porsche Cayman GT4 RS,500,1415,RWD,Mid,Flat-6
+Lamborghini Huracán STO,640,1339,RWD,Mid,V10
+Ferrari 488 GTB,670,1370,RWD,Mid,V8
+Porsche 911 Turbo (992),580,1640,AWD,Rear,Flat-6
+McLaren 570S,570,1313,RWD,Mid,V8
+BMW M2 CS,450,1550,RWD,Front,I6
+Audi R8 V10 Plus,610,1555,AWD,Mid,V10
+Nissan GT-R (R35),565,1740,AWD,Front,V6
+Porsche 718 Cayman GT4,420,1420,RWD,Mid,Flat-6
+Ferrari 458 Speciale,605,1290,RWD,Mid,V8
+Mercedes-AMG GT R,585,1555,RWD,Front,V8
+Lamborghini Gallardo LP560-4,560,1410,AWD,Mid,V10
+Porsche 911 Carrera S (992),450,1515,RWD,Rear,Flat-6
+McLaren 540C,540,1311,RWD,Mid,V8
+BMW M4 CS (G82),550,1730,RWD,Front,I6
+Audi RS3 (Typ 8Y),400,1570,AWD,Front,I5
+Porsche 911 GT3 (996),381,1350,RWD,Rear,Flat-6
+Ford Mustang Shelby GT500,760,1995,RWD,Front,V8
+Lamborghini Aventador LP700-4,700,1575,AWD,Mid,V12
+Porsche 911 GT3 RS (997),450,1375,RWD,Rear,Flat-6
+Ferrari 430 Scuderia,510,1250,RWD,Mid,V8
+McLaren 650S,641,1330,RWD,Mid,V8
+Lamborghini Gallardo LP550-2 Valentino Balboni,550,1380,RWD,Mid,V10
+Porsche 911 Turbo (997.2),500,1570,AWD,Rear,Flat-6
+Mercedes-AMG GT S,522,1645,RWD,Front,V8
+BMW M5 CS,635,1900,AWD,Front,V8
+Audi R8 V10,540,1595,AWD,Mid,V10
+Ferrari California T,560,1729,RWD,Front,V8
+Porsche Panamera Turbo S,630,2050,AWD,Front,V8
+Lamborghini Murciélago LP670-4 SV,670,1565,AWD,Mid,V12
+McLaren MP4-12C,616,1336,RWD,Mid,V8
+Nissan GT-R (R35) Track Edition,565,1752,AWD,Front,V6
+Chevrolet Corvette C7 Z51,460,1530,RWD,Front,V8
+Porsche 911 Carrera GTS (991),450,1445,RWD,Rear,Flat-6
+Ferrari 360 Challenge Stradale,425,1180,RWD,Mid,V8
+Mercedes-AMG C63 S Coupe,510,1730,RWD,Front,V8
+BMW M3 CS (F80),460,1585,RWD,Front,I6
+Lamborghini Gallardo LP520,520,1430,AWD,Mid,V10
+Porsche Boxster Spyder (981),375,1315,RWD,Mid,Flat-6
+Audi RS6 Avant (C7),560,1995,AWD,Front,V8
+McLaren 12C Spider,616,1474,RWD,Mid,V8
+Ferrari F12berlinetta,740,1630,RWD,Front,V12
+Porsche Cayman GT4,385,1340,RWD,Mid,Flat-6
+Lamborghini Huracán LP580-2,580,1389,RWD,Mid,V10
+BMW M2 Competition,410,1550,RWD,Front,I6
+Mercedes-AMG A45 S,421,1550,AWD,Front,I4
+Nissan 370Z Nismo,350,1496,RWD,Front,V6
+Porsche 911 Carrera (991),370,1380,RWD,Rear,Flat-6
